@@ -1,0 +1,577 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Inputs to the downstream pressure analyses",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/daily"
+    },
+    {
+      "$ref": "#/$defs/profiles"
+    },
+    {
+      "$ref": "#/$defs/daily_windows"
+    },
+    {
+      "$ref": "#/$defs/hourly"
+    }
+  ],
+  "$defs": {
+    "daily_row": {
+      "type": "object",
+      "properties": {
+        "site": {
+          "type": "string",
+          "minLength": 1
+        },
+        "day": {
+          "type": "string",
+          "format": "date"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fall_hpa": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "site",
+        "day",
+        "count",
+        "fall_hpa"
+      ],
+      "additionalProperties": false
+    },
+    "profile_row": {
+      "type": "object",
+      "properties": {
+        "site": {
+          "type": "string",
+          "minLength": 1
+        },
+        "day": {
+          "type": "string",
+          "format": "date"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fall_hpa": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "main_period": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "site",
+        "day",
+        "count",
+        "fall_hpa",
+        "main_period"
+      ],
+      "additionalProperties": false
+    },
+    "primary_profile_row": {
+      "type": "object",
+      "properties": {
+        "site": {
+          "type": "string",
+          "minLength": 1
+        },
+        "day": {
+          "type": "string",
+          "format": "date"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fall_hpa": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "main_period": {
+          "type": "boolean"
+        },
+        "stable_support": {
+          "type": "boolean"
+        },
+        "linked_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stable_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "site",
+        "day",
+        "count",
+        "fall_hpa",
+        "main_period",
+        "stable_support",
+        "linked_count",
+        "stable_count"
+      ],
+      "additionalProperties": false
+    },
+    "daily": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "enum": [
+            "artificial",
+            "authorized_local"
+          ]
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/daily_row"
+          }
+        },
+        "quartiles_hpa": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "histogram_edges_hpa": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2
+        }
+      },
+      "required": [
+        "origin",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    "profiles": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "enum": [
+            "artificial",
+            "authorized_local"
+          ]
+        },
+        "profiles": {
+          "type": "object",
+          "properties": {
+            "primary": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/primary_profile_row"
+              }
+            },
+            "quality": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/profile_row"
+              }
+            },
+            "location_history": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/profile_row"
+              }
+            },
+            "distance": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/profile_row"
+              }
+            },
+            "station_tie": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/profile_row"
+              }
+            }
+          },
+          "required": [
+            "primary",
+            "quality",
+            "location_history"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "origin",
+        "profiles"
+      ],
+      "additionalProperties": false
+    },
+    "window_row": {
+      "type": "object",
+      "properties": {
+        "site": {
+          "type": "string",
+          "minLength": 1
+        },
+        "day": {
+          "type": "string",
+          "format": "date"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "start_hpa": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "end_hpa": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "fall24": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "fall72": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "fall96": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "drop96": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "rise72": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "range96": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "site",
+        "day",
+        "count",
+        "start_hpa",
+        "end_hpa",
+        "fall24",
+        "fall72",
+        "fall96",
+        "drop96",
+        "rise72",
+        "range96"
+      ],
+      "additionalProperties": false
+    },
+    "daily_windows": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "enum": [
+            "artificial",
+            "authorized_local"
+          ]
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/window_row"
+          }
+        },
+        "calibration": {
+          "type": "object",
+          "properties": {
+            "start_percentiles": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 5,
+              "maxItems": 5
+            },
+            "midpoint_median": {
+              "type": "number"
+            },
+            "complete_days": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "start_percentiles",
+            "midpoint_median",
+            "complete_days"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "origin",
+        "rows",
+        "calibration"
+      ],
+      "additionalProperties": false
+    },
+    "short": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "fall": {
+              "type": "number"
+            },
+            "rise": {
+              "type": "number"
+            },
+            "range": {
+              "type": "number"
+            },
+            "end_minus_start": {
+              "type": "number"
+            },
+            "first_fall": {
+              "type": "number"
+            },
+            "first_rise": {
+              "type": "number"
+            },
+            "fall_3h": {
+              "type": "number"
+            },
+            "fall_6h": {
+              "type": "number"
+            },
+            "fall_12h": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "fall",
+            "rise",
+            "range",
+            "end_minus_start",
+            "first_fall",
+            "first_rise",
+            "fall_3h",
+            "fall_6h",
+            "fall_12h"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "long": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "fall": {
+              "type": "number"
+            },
+            "rise": {
+              "type": "number"
+            },
+            "range": {
+              "type": "number"
+            },
+            "end_minus_start": {
+              "type": "number"
+            },
+            "first_fall": {
+              "type": "number"
+            },
+            "first_rise": {
+              "type": "number"
+            },
+            "fall_3h": {
+              "type": "number"
+            },
+            "fall_6h": {
+              "type": "number"
+            },
+            "fall_12h": {
+              "type": "number"
+            },
+            "fall_24h": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "fall",
+            "rise",
+            "range",
+            "end_minus_start",
+            "first_fall",
+            "first_rise",
+            "fall_3h",
+            "fall_6h",
+            "fall_12h",
+            "fall_24h"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "series": {
+      "type": "object",
+      "properties": {
+        "24": {
+          "$ref": "#/$defs/short"
+        },
+        "48": {
+          "$ref": "#/$defs/long"
+        },
+        "72": {
+          "$ref": "#/$defs/long"
+        },
+        "96": {
+          "$ref": "#/$defs/long"
+        },
+        "120": {
+          "$ref": "#/$defs/long"
+        },
+        "middle_48": {
+          "$ref": "#/$defs/long"
+        },
+        "earliest_48": {
+          "$ref": "#/$defs/long"
+        }
+      },
+      "required": [
+        "24",
+        "48",
+        "72",
+        "96",
+        "120",
+        "middle_48",
+        "earliest_48"
+      ],
+      "additionalProperties": false
+    },
+    "hourly_row": {
+      "type": "object",
+      "properties": {
+        "site": {
+          "type": "string",
+          "minLength": 1
+        },
+        "day": {
+          "type": "string",
+          "format": "date"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "prior_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "station_group": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "temperature96_c": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "series": {
+          "type": "object",
+          "properties": {
+            "station": {
+              "$ref": "#/$defs/series"
+            },
+            "sea_level": {
+              "$ref": "#/$defs/series"
+            }
+          },
+          "required": [
+            "station",
+            "sea_level"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "site",
+        "day",
+        "count",
+        "prior_days",
+        "station_group",
+        "temperature96_c",
+        "series"
+      ],
+      "additionalProperties": false
+    },
+    "hourly": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "enum": [
+            "artificial",
+            "authorized_local"
+          ]
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/hourly_row"
+          }
+        }
+      },
+      "required": [
+        "origin",
+        "rows"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

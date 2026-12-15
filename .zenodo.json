@@ -1,0 +1,11 @@
+{
+  "title": "Analysis code for atmospheric pressure changes and unplanned admissions for spontaneous pneumothorax across Japan",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Senda, Atsushi"
+    }
+  ],
+  "description": "Downstream conditional count models, pressure contrasts and local aggregate display software. Examples use artificial inputs. The MIT License applies to the independent implementations, artificial data, tests, and documentation in this package that Atsushi Senda is authorized to license. Third-party materials retain their respective terms. DPC data use is governed by the applicable data-use agreements.",
+  "license": "MIT"
+}

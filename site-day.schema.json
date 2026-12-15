@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Local input to the single-term pressure model",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "site",
+      "day",
+      "count",
+      "fall_hpa"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "site": {
+        "type": "string",
+        "minLength": 1
+      },
+      "day": {
+        "type": "string",
+        "format": "date"
+      },
+      "count": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "fall_hpa": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    }
+  }
+}

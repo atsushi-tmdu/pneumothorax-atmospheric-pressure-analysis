@@ -1,0 +1,16 @@
+{
+  "hour_widths": [
+    24,
+    48,
+    72,
+    96,
+    120
+  ],
+  "fixed_intervals_hours": [
+    3,
+    6,
+    12,
+    24
+  ],
+  "threshold_tenths_hpa": 180
+}

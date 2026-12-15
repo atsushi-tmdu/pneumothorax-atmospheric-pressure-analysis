@@ -1,0 +1,2 @@
+# Verified CPython 3.13.7 runtime for the analysis candidate.
+numpy==2.5.2

@@ -1,0 +1,10 @@
+{
+  "name": "artificial staircase",
+  "construction": "Chosen integers for testing equality and order",
+  "pressure_tenths": [
+    10000,
+    10180,
+    10000,
+    10010
+  ]
+}

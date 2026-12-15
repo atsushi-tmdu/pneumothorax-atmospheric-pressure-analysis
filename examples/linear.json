@@ -1,0 +1,74 @@
+[
+  {
+    "site": "ARTIFICIAL_A",
+    "day": "2035-01-01",
+    "count": 0,
+    "fall_hpa": 0
+  },
+  {
+    "site": "ARTIFICIAL_A",
+    "day": "2035-01-08",
+    "count": 4,
+    "fall_hpa": 1
+  },
+  {
+    "site": "ARTIFICIAL_A",
+    "day": "2035-01-15",
+    "count": 1,
+    "fall_hpa": 0
+  },
+  {
+    "site": "ARTIFICIAL_A",
+    "day": "2035-01-22",
+    "count": 2,
+    "fall_hpa": 1
+  },
+  {
+    "site": "ARTIFICIAL_B",
+    "day": "2035-01-01",
+    "count": 3,
+    "fall_hpa": 0
+  },
+  {
+    "site": "ARTIFICIAL_B",
+    "day": "2035-01-08",
+    "count": 1,
+    "fall_hpa": 1
+  },
+  {
+    "site": "ARTIFICIAL_B",
+    "day": "2035-01-15",
+    "count": 2,
+    "fall_hpa": 0
+  },
+  {
+    "site": "ARTIFICIAL_B",
+    "day": "2035-01-22",
+    "count": 3,
+    "fall_hpa": 1
+  },
+  {
+    "site": "ARTIFICIAL_C",
+    "day": "2035-01-01",
+    "count": 1,
+    "fall_hpa": 0
+  },
+  {
+    "site": "ARTIFICIAL_C",
+    "day": "2035-01-08",
+    "count": 4,
+    "fall_hpa": 1
+  },
+  {
+    "site": "ARTIFICIAL_C",
+    "day": "2035-01-15",
+    "count": 0,
+    "fall_hpa": 0
+  },
+  {
+    "site": "ARTIFICIAL_C",
+    "day": "2035-01-22",
+    "count": 5,
+    "fall_hpa": 1
+  }
+]

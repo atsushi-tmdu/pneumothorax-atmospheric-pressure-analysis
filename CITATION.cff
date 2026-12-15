@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the reviewed version of this software when available."
+type: software
+title: "Analysis code for atmospheric pressure changes and unplanned admissions for spontaneous pneumothorax across Japan"
+authors:
+  - family-names: Senda
+    given-names: Atsushi
+version: 1.0.0
+license: MIT
+abstract: >-
+  Downstream statistical analysis and display methods for atmospheric pressure
+  changes and unplanned admissions for spontaneous pneumothorax. The MIT License
+  applies to the independent implementations, artificial data, tests, and
+  documentation in this package that Atsushi Senda is authorized to license.
+  Third-party materials retain their respective terms. DPC data use is governed
+  by the applicable data-use agreements.
